@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f9f9f9;
+      margin: 0;
+    }
+    .spinner {
+      border: 8px solid #eee;
+      border-top: 8px solid #3498db;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+  <script>
+
+    //To who ever is editing this file, simply replcae the below URL with the latest 7 rooms hidden gems reservation URL. Make sure it is wrapped around "". So it should be "new_url"
+    const SEVEN_ROOMS_URL = "https://www.sevenrooms.com/explore/hiddengemgroup/reservations/create/search/?venues=flatironsteakifc%2Cflatironsteaksheungwan%2Cflatironsteaksoho%2Cflatironsteakwanchai%2Cflatironsteakcausewaybay%2Cpicanhas%2Cpunjabwarriors%2Cthelasagnafactory"
+    // Redirect after 3 seconds
+    setTimeout(function() {
+      window.location.href = SEVEN_ROOMS_URL
+    }, 500);
+  </script>
+</head>
+<body>
+  <div class="spinner"></div>
+</body>
+</html>
