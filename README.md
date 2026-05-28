@@ -1,57 +1,61 @@
-# QR Code Redirect Page
+# 🌀 SevenRooms Redirect Page
 
-This project is a simple webpage that helps us **redirect QR codes** to the latest reservation link.  
-Whenever someone scans one of our printed QR codes, they’ll be sent to the correct booking page automatically.
+This project creates a simple **redirect page** that automatically sends visitors to the correct **SevenRooms reservation link** for all your restaurants.  
 
-## Quick Steps
-1. Open `index.html`
-2. Find the line with REROUTE_TO_URL
-3. Replace the link inside "..."
-4. Save and push to GitHub
+When someone opens the page, they’ll see a loading spinner for half a second, then get redirected to the combined SevenRooms booking URL.
 
-## How it works
+---
 
-- When you scan a QR code, it opens this webpage.
-- The page shows a spinning circle for half a second.
-- Then it **redirects you** to the reservation link we set.
+## 📋 How It Works
+1. The page fetches a **Google Sheet** you control.  
+2. That sheet contains a list of restaurant names (exactly as they appear in SevenRooms).  
+3. The script builds one long SevenRooms URL with all those names joined together.  
+4. Visitors are redirected to that URL automatically.
 
-That’s it! Super simple.
+---
 
-## Updating the reservation link
+## 🛠 Updating the Restaurants
+To add or remove restaurants, you **only need to edit the Google Sheet**:
 
-Sometimes we need to change where the QR codes send people.  
-Here’s how to do it:
+- Open the shared Google Sheet.  
+- Add a new row in the first column.  
+- Enter the **store NAME exactly as it appears in SevenRooms, but remove all spaces and all lowercase**.  
+- Save — that’s it!  
 
-1. Open the file called `index.html`.
-2. Look for this line in the code:
-`
-const REROUTE_TO_URL = "https://www.sevenrooms.com/explore/hiddengemgroup/reservations/create/search/?venues=..."
-`
-3. Replace the link inside the quotes (`"..."`) with the new reservation link.
-4. Save the file.
-5. Push the changes to GitHub.
+The redirect page will automatically update the next time someone visits.
 
-Now all QR codes will send people to the new link!
+---
 
-## Example
+## ✅ Example
+If your new restaurant in 7rooms is Hidden Gem Group,
+enter hiddengemgroup into a new row
 
-If we want all QR codes to go to **https://steak-king.com**,  
-we change the line to:
+---
 
-`
-const REROUTE_TO_URL = "https://steak-king.com"
-`
+## ✅ Example
+If your sheet looks like this:
 
-## Notes
+| Store Name (7Rooms) |
+|----------------------|
+| flatironsteakifc     |
+| flatironsteaksheungwan |
+| thelasagnafactory    |
 
-- The spinner is just for looks — it makes the page feel smoother while redirecting.
-- The redirect happens after **0.5 seconds**.
-- No technical knowledge is needed: just copy and paste the new link into the file.
+The page will generate this URL:
 
-## Why this is useful
+```
+http://www.sevenrooms.com/explore/hiddengemgroup/reservations/create/search/?venues=flatironsteakifc,flatironsteaksheungwan,thelasagnafactory
+```
 
-- We don’t need to reprint QR codes every time the reservation link changes.
-- One quick update here keeps all QR codes working.
-- It saves time and avoids confusion for customers.
+…and redirect visitors straight there.
 
-✨ That’s all! Easy to use, easy to update, and customer‑friendly.
+---
+
+## 🔒 Notes
+- The Google Sheet is **read‑only when published** — only people with edit access can change it.  
+- No code changes are needed when adding restaurants; just update the sheet.  
+- The spinner is only for looks — it shows while the redirect is being prepared.
+
+---
+
+Would you like me to also add a **step‑by‑step “How to publish the Google Sheet as CSV” guide** inside the README, so non‑technical staff can follow it without needing to know anything about Google Sheets settings?
