@@ -26,13 +26,17 @@
     }
   </style>
   <script>
+    const BASE_7_ROOMS_URL = "http://www.sevenrooms.com/explore/hiddengemgroup/reservations/create/search/?venues=";
     const GOOGLE_SHEETS_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTyey408eqcdjUlhovKBCeupZDog19WTGVHPIoUYnHV1XjKZabQw6P47IHosv8us8FOphfx1MltWMga/pub?output=csv"
+    
+    fetch(GOOGLE_SHEETS_URL)
       .then(response => response.text())
       .then(text => {
         // Split CSV into rows
         const rows = text.trim().split("\n");
-        const first_column = rows[0].split(",");
-        const REROUTE_TO_URL = first_column[2];
+        const restaurants = rows.slice(1).map(row => row.split(",")[0]).filter(name => name);
+        const fullURL = BASE_7_ROOMS_URL + restaurants.join(",");
+        
         setTimeout(function() {
           window.location.href = REROUTE_TO_URL
         }, 500);
