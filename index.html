@@ -26,22 +26,18 @@
     }
   </style>
   <script>
-
-    // To who ever is editing this file, simply replcae the below URL with the latest 7 rooms hidden gems reservation URL. 
-    // Make sure it is wrapped around "". So it should be "new_url"
-
-    // Example: 
-    //    if you want all printed QR codes to now route to https://steak-king.com
-    //    change the below code to 
-    
-    //    const REROUTE_TO_URL = "https://steak-king.com"
-    
-    const REROUTE_TO_URL = "http://www.sevenrooms.com/explore/hiddengemgroup/reservations/create/search/?venues=flatironsteakifc,flatironsteaksheungwan,flatironsteaksoho,flatironsteakwanchai,flatironsteakcausewaybay,picanhas,punjabwarriors,thelasagnafactory,flatironsteaktsimshatsui,flatironsteakmacau,flatironburgerwanchai"
-    // Redirect after 0.5 seconds
-    setTimeout(function() {
-      window.location.href = REROUTE_TO_URL
-    }, 500);
-
+    const GOOGLE_SHEETS_URL = "https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vTyey408eqcdjUlhovKBCeupZDog19WTGVHPIoUYnHV1XjKZabQw6P47IHosv8us8FOphfx1MltWMga/pubhtml"
+    fetch(GOOGLE_SHEETS_URL)
+      .then(response => response.text())
+      .then(text => {
+        // Split CSV into rows
+        const rows = text.trim().split("\n");
+        const first_column = rows[0].split(",");
+        const REROUTE_TO_URL = first_column[2];
+        setTimeout(function() {
+          window.location.href = REROUTE_TO_URL
+        }, 500);
+      })
   </script>
 </head>
 <body>
