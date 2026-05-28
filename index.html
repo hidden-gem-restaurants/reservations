@@ -26,8 +26,7 @@
     }
   </style>
   <script>
-    const GOOGLE_SHEETS_URL = "https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vTyey408eqcdjUlhovKBCeupZDog19WTGVHPIoUYnHV1XjKZabQw6P47IHosv8us8FOphfx1MltWMga/pubhtml"
-    fetch(GOOGLE_SHEETS_URL)
+    const GOOGLE_SHEETS_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTyey408eqcdjUlhovKBCeupZDog19WTGVHPIoUYnHV1XjKZabQw6P47IHosv8us8FOphfx1MltWMga/pub?output=csv"
       .then(response => response.text())
       .then(text => {
         // Split CSV into rows
