@@ -36,9 +36,8 @@ enter hiddengemgroup into a new row
 | flatironsteaksheungwan |
 | thelasagnafactory    |
 
-          |
-	  v
-	  
+	 v
+
 | Store Name (7Rooms) |
 |----------------------|
 | flatironsteakifc     |
