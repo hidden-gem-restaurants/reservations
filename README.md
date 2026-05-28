@@ -72,5 +72,3 @@ http://www.sevenrooms.com/explore/hiddengemgroup/reservations/create/search/?ven
 - The spinner is only for looks — it shows while the redirect is being prepared.
 
 ---
-
-Would you like me to also add a **step‑by‑step “How to publish the Google Sheet as CSV” guide** inside the README, so non‑technical staff can follow it without needing to know anything about Google Sheets settings?
