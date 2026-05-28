@@ -30,6 +30,22 @@ The redirect page will automatically update the next time someone visits.
 If your new restaurant in 7rooms is Hidden Gem Group,
 enter hiddengemgroup into a new row
 
+| Store Name (7Rooms) |
+|----------------------|
+| flatironsteakifc     |
+| flatironsteaksheungwan |
+| thelasagnafactory    |
+
+          |
+	  v
+	  
+| Store Name (7Rooms) |
+|----------------------|
+| flatironsteakifc     |
+| flatironsteaksheungwan |
+| thelasagnafactory    |
+| hiddengemgroup    |
+
 ---
 
 ## ✅ Example
