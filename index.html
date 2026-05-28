@@ -36,9 +36,9 @@
         const rows = text.trim().split("\n");
         const restaurants = rows.slice(1).map(row => row.split(",")[0]).filter(name => name);
         const fullURL = BASE_7_ROOMS_URL + restaurants.join(",");
-        
+
         setTimeout(function() {
-          window.location.href = REROUTE_TO_URL
+          window.location.href = fullURL
         }, 500);
       })
   </script>
